@@ -1,0 +1,42 @@
+
+{% extends 'dreamres_life/base.html' %}
+
+{% block title %}Applications{% endblock %}
+
+{% block main %}
+<div class="container mx-auto p-4">
+
+    <div class="flex justify-between items-center mb-6">
+        <h1 class="text-2xl font-bold text-blue-400">Submitted Applications</h1>
+        <div class="flex space-x-4">
+            <a href="{% url 'dreamres_life:apply' %}" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">
+                Apply Now
+            </a>
+            <a href="{% url 'dreamres_life:chat' %}" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">
+                Chat Page
+            </a>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        {% for application in applications %}
+        <div class="bg-gray-800 rounded-lg shadow-lg p-4 text-white">
+            <h2 class="text-xl font-bold text-blue-400 mb-2">{{ application.name }} {{ application.surname }}</h2>
+            <p class="text-gray-400"><strong>Institution:</strong> {{ application.institution }}</p>
+            <p class="text-gray-400"><strong>ID Number:</strong> {{ application.id_number }}</p>
+            <p class="text-gray-400"><strong>NSFAS Funded:</strong> {% if application.nsfas_funded %}Yes{% else %}No{% endif %}</p>
+            <p class="text-gray-400"><strong>Self-funded:</strong> {% if application.self_funded %}Yes{% else %}No{% endif %}</p>
+            <p class="text-gray-400"><strong>Date Submitted:</strong> {{ application.date_made|date:"Y-m-d H:i" }}</p>
+            <div class="mt-4">
+                <h3 class="text-lg font-semibold text-blue-300">Accommodation Choice</h3>
+                {% for entry in application.entry_set.all %}
+                <p class="text-gray-400">- {{ entry.choice_text_of_accomodation }}</p>
+                {% endfor %}
+            </div>
+        </div>
+        {% empty %}
+        <p class="text-white text-center col-span-full">No applications have been submitted yet.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

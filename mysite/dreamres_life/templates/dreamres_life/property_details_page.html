@@ -1,0 +1,30 @@
+{% extends 'dreamres_life/base.html' %}
+
+{% block title %}Property Details{% endblock %}
+
+{% block main %}
+<div class="container mx-auto p-4">
+    <h1 class="text-3xl font-bold text-blue-400 mb-6 text-center">Property Details</h1>
+
+    <div class="bg-gray-800 rounded-lg shadow-lg p-6 text-white">
+        <h2 class="text-2xl font-bold text-blue-400 mb-4">Accommodation Name</h2>
+        
+        <div class="w-full h-64 bg-gray-700 flex items-center justify-center text-gray-400 mb-4">
+            Picture Placeholder
+        </div>
+        
+        <p class="text-gray-300 mb-4">
+            Detailed description of the property goes here. Lorem ipsum dolor sit amet, consectetur adipiscing elit. 
+            Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud 
+            exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-gray-400">
+            <p><strong>Price:</strong> RXXXX per month</p>
+            <p><strong>Location:</strong> Proximity to campus</p>
+            <p><strong>Rooms available:</strong> X</p>
+            <p><strong>Contact:</strong> contact@example.com</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

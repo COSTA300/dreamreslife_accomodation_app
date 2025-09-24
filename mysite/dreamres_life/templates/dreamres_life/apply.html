@@ -1,0 +1,85 @@
+
+{% extends 'dreamres_life/base.html' %}
+
+{% block title %}Apply for Accommodation{% endblock %}
+
+{% block main %}
+<div class="container mx-auto p-4">
+    <h1 class="text-2xl font-bold mb-6 text-blue-400 text-center">Student Accommodation Application</h1>
+
+    <form method="post" action="{% url 'dreamres_life:apply' %}">
+        {% csrf_token %}
+        <div class="mb-4">
+            <label for="name" class="block text-blue-400 text-sm font-bold mb-2">Name:</label>
+            <input type="text" id="name" name="name" class="shadow appearance-none border rounded w-full py-2 px-3 text-white leading-tight focus:outline-none focus:shadow-outline bg-gray-800 border-blue-700 focus:border-blue-500 focus:ring focus:ring-blue-500 focus:ring-opacity-50" required>
+        </div>
+
+        <div class="mb-4">
+            <label for="surname" class="block text-blue-400 text-sm font-bold mb-2">Surname:</label>
+            <input type="text" id="surname" name="surname" class="shadow appearance-none border rounded w-full py-2 px-3 text-white leading-tight focus:outline-none focus:shadow-outline bg-gray-800 border-blue-700 focus:border-blue-500 focus:ring focus:ring-blue-500 focus:ring-opacity-50" required>
+        </div>
+
+        <div class="mb-4">
+            <label for="id_number" class="block text-blue-400 text-sm font-bold mb-2">ID Number:</label>
+            <input type="text" id="id_number" name="id_number" class="shadow appearance-none border rounded w-full py-2 px-3 text-white leading-tight focus:outline-none focus:shadow-outline bg-gray-800 border-blue-700 focus:border-blue-500 focus:ring focus:ring-blue-500 focus:ring-opacity-50" required>
+        </div>
+
+        <div class="mb-4">
+            <label for="institution" class="block text-blue-400 text-sm font-bold mb-2">Institution:</label>
+            <input type="text" id="institution" name="institution" class="shadow appearance-none border rounded w-full py-2 px-3 text-white leading-tight focus:outline-none focus:shadow-outline bg-gray-800 border-blue-700 focus:border-blue-500 focus:ring focus:ring-blue-500 focus:ring-opacity-50" required>
+        </div>
+
+        <div class="mb-4">
+            <label class="block text-blue-400 text-sm font-bold mb-2">NSFAS Funded:</label>
+            <div class="mt-2">
+                <label class="inline-flex items-center">
+                    <input type="radio" class="form-radio text-blue-500 bg-gray-800 border-blue-700" name="nsfas_funded" value="yes" required>
+                    <span class="ml-2 text-white">Yes</span>
+                </label>
+                <label class="inline-flex items-center ml-6">
+                    <input type="radio" class="form-radio text-blue-500 bg-gray-800 border-blue-700" name="nsfas_funded" value="no" required>
+                    <span class="ml-2 text-white">No</span>
+                </label>
+            </div>
+        </div>
+
+        <div class="mb-4">
+            <label class="block text-blue-400 text-sm font-bold mb-2">Self-funded:</label>
+            <div class="mt-2">
+                <label class="inline-flex items-center">
+                    <input type="radio" class="form-radio text-blue-500 bg-gray-800 border-blue-700" name="self_funded" value="yes" required>
+                    <span class="ml-2 text-white">Yes</span>
+                </label>
+                <label class="inline-flex items-center ml-6">
+                    <input type="radio" class="form-radio text-blue-500 bg-gray-800 border-blue-700" name="self_funded" value="no" required>
+                    <span class="ml-2 text-white">No</span>
+                </label>
+            </div>
+        </div>
+
+        <div class="mb-6">
+            <label for="desired_accommodation" class="block text-blue-400 text-sm font-bold mb-2">Desired Accommodation:</label>
+            <select id="desired_accommodation" name="desired_accommodation" class="shadow appearance-none border rounded w-full py-2 px-3 text-white leading-tight focus:outline-none focus:shadow-outline bg-gray-800 border-blue-700 focus:border-blue-500 focus:ring focus:ring-blue-500 focus:ring-opacity-50" required>
+                <option value="">Select an Accommodation</option>
+                <option value="quaddro">Quaddro</option>
+                <option value="la_quilerey">La Quilerey</option>
+                <option value="via_victoria">Via Victoria</option>
+                <option value="res_publica">Res Publica</option>
+                <option value="ditoro_res">Ditoro Res</option>
+                <option value="mainheim">Mainheim</option>
+                <option value="res_stabley">Res Stabley</option>
+                <option value="logies">Logies</option>
+                <option value="other_1">Other Accommodation 1</option>
+                <option value="other_2">Other Accommodation 2</option>
+                <option value="other_3">Other Accommodation 3</option>
+            </select>
+        </div>
+
+        <div class="flex items-center justify-between">
+            <button type="submit" class="btn-blue font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline">
+                Submit Application
+            </button>
+        </div>
+    </form>
+</div>
+{% endblock %}

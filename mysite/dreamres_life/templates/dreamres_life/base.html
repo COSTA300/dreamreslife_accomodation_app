@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Dreamreslife - Your Student Accommodation Partner{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background-color: black; color: white; }
+    </style>
+</head>
+<body class="bg-black text-white">
+    <header class="bg-gray-900 py-4">
+        <div class="container mx-auto flex justify-between items-center px-4">
+            <h1 class="text-2xl font-bold text-blue-500">Dreamreslife</h1>
+            <nav>
+                <ul class="flex space-x-4">
+                    <li><a href="{% url 'dreamres_life:index' %}" class="text-blue-400 hover:text-blue-600">Home</a></li>
+                    <li><a href="{% url 'dreamres_life:applications' %}" class="text-blue-400 hover:text-blue-600">Applications</a></li>
+                    <li><a href="{% url 'dreamres_life:browse_accomodations' %}" class="text-blue-400 hover:text-blue-600">Browse accomodations</a></li>
+                    {% if user.is_authenticated %}
+                        <li><a href="{% url 'accounts:profile_page' %}" class="text-blue-400 hover:text-blue-600">Profile</a></li>
+                        <li><a href="{% url 'accounts:signout_page' %}" class="text-blue-400 hover:text-blue-600">Sign Out</a></li>
+                    {% endif %}
+                        
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <main class="container mx-auto py-8 px-4">
+        {% block main %}
+        <section class="text-center mb-12">
+            <h2 class="text-4xl font-bold text-blue-500 mb-4">Find Your Perfect Student Accommodation</h2>
+            <p class="text-lg text-gray-300">Dreamreslife makes it easy for students to discover and secure comfortable, affordable, and convenient housing near their universities.</p>
+        </section>
+
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="bg-gray-800 p-6 rounded-lg shadow-lg">
+                <h3 class="text-2xl font-semibold text-blue-500 mb-3">Wide Selection</h3>
+                <p class="text-gray-300">Browse through a diverse range of accommodations, from shared apartments to private studios, tailored to student needs.</p>
+            </div>
+            <div class="bg-gray-800 p-6 rounded-lg shadow-lg">
+                <h3 class="text-2xl font-semibold text-blue-500 mb-3">Easy Application Process</h3>
+                <p class="text-gray-300">Our streamlined application process makes securing your ideal accommodation straightforward and hassle-free.</p>
+            </div>
+            <div class="bg-gray-800 p-6 rounded-lg shadow-lg">
+                <h3 class="text-2xl font-semibold text-blue-500 mb-3">Dedicated Support</h3>
+                <p class="text-gray-300">Our support team is here to assist you every step of the way, ensuring a smooth experience from search to move-in.</p>
+            </div>
+            <div class="bg-gray-800 p-6 rounded-lg shadow-lg">
+                <h3 class="text-2xl font-semibold text-blue-500 mb-3">Connect with Peers</h3>
+                <p class="text-gray-300">Use our chat feature to connect with other students and potential flatmates.</p>
+            </div>
+        </section>
+        {% endblock %}
+    </main>
+    <footer class="bg-gray-900 py-6 mt-12">
+        <div class="container mx-auto text-center text-gray-500">
+            &copy; 2025 Dreamreslife All rights reserved.
+        </div>
+    </footer>
+</body>
+</html>
